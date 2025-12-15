@@ -6,17 +6,17 @@ const ContactInfoSection = () => {
     {
       icon: MapPin,
       title: 'Visit Our Office',
-      details: ['123 Design Street, MG Road', 'Bangalore, Karnataka 560001']
+      details: ['#102, MEENAKSHI ENCLAVE, PHASE-I', 'KPHB, HYDERABAD']
     },
     {
       icon: Phone,
       title: 'Call Us',
-      details: ['+91 98765 43210', '+91 98765 43211']
+      details: ['9550163366']
     },
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['info@vedicinteriors.com', 'projects@vedicinteriors.com']
+      details: ['vedic_interiors@yahoo.com']
     },
     {
       icon: Clock,
@@ -60,9 +60,19 @@ const ContactInfoSection = () => {
                 {info.title}
               </h3>
               {info.details.map((detail, idx) => (
-                <p key={idx} className="text-muted-foreground">
-                  {detail}
-                </p>
+                <div key={idx} className="text-muted-foreground">
+                  {info.title === 'Email Us' ? (
+                    <a href={`mailto:${detail}`} className="hover:text-accent transition-colors">
+                      {detail}
+                    </a>
+                  ) : info.title === 'Call Us' ? (
+                    <a href={`tel:${detail}`} className="hover:text-accent transition-colors">
+                      {detail}
+                    </a>
+                  ) : (
+                    <span>{detail}</span>
+                  )}
+                </div>
               ))}
             </motion.div>
           ))}
